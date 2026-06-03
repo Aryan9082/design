@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadPilot — Smart Lead Management Platform</title>
+  <meta name="description" content="LeadPilot is an AI-powered lead management platform for sales teams. Track, qualify, and convert leads with intelligent automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L24 8V20L14 26L4 20V8L14 2Z" fill="url(#logoGrad)" stroke="none"/>
+            <path d="M14 8L14 20M9 11L14 8L19 11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">LeadPilot</span>
+        <span class="logo-badge">AI</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MAIN</div>
+        <a href="#" class="nav-item active" data-screen="dashboard" id="nav-dashboard">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-screen="leads" id="nav-leads">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span>Lead Listing</span>
+          <span class="nav-badge">248</span>
+        </a>
+        <a href="#" class="nav-item" data-screen="management" id="nav-management">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          <span>Lead Management</span>
+        </a>
+
+        <div class="nav-section-label" style="margin-top: 20px;">TOOLS</div>
+        <a href="#" class="nav-item" data-screen="automation">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </span>
+          <span>Automation</span>
+          <span class="nav-badge ai-badge">AI</span>
+        </a>
+        <a href="#" class="nav-item" data-screen="reports">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span>Reports</span>
+        </a>
+        <a href="#" class="nav-item" data-screen="settings">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+          </span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar" style="background: linear-gradient(135deg,#6366f1,#8b5cf6)">VG</div>
+          <div class="user-info">
+            <span class="user-name">Vinod Giri</span>
+            <span class="user-role">Business Manager</span>
+          </div>
+          <button class="user-menu-btn" title="Menu">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">Dashboard</h1>
+          <div class="breadcrumb" id="breadcrumb">
+            <span>LeadPilot</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            <span id="breadcrumb-current">Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-bar" id="global-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Search leads, contacts..." id="global-search-input" />
+            <kbd>⌘K</kbd>
+          </div>
+          <button class="topbar-btn" id="notification-btn" title="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+          <button class="topbar-btn" title="Help">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+          <button class="btn btn-primary btn-sm" id="add-lead-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Lead
+          </button>
+        </div>
+      </header>
+
+      <!-- Screen: Dashboard -->
+      <section class="screen active" id="screen-dashboard">
+        <div class="screen-content">
+          <!-- KPI Cards Row -->
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Leads</span>
+                <div class="kpi-icon kpi-icon-blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+              </div>
+              <div class="kpi-value">2,481</div>
+              <div class="kpi-change positive">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                +14.2% vs last month
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Converted</span>
+                <div class="kpi-icon kpi-icon-green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+              <div class="kpi-value">412</div>
+              <div class="kpi-change positive">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                +8.7% vs last month
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Conversion Rate</span>
+                <div class="kpi-icon kpi-icon-purple">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                </div>
+              </div>
+              <div class="kpi-value">16.6%</div>
+              <div class="kpi-change negative">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 9 12 15 6 9"/></svg>
+                -2.1% vs last month
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Avg. Response Time</span>
+                <div class="kpi-icon kpi-icon-amber">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+              </div>
+              <div class="kpi-value">2.4h</div>
+              <div class="kpi-change positive">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                -18 min faster
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Revenue Pipeline</span>
+                <div class="kpi-icon kpi-icon-teal">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+              </div>
+              <div class="kpi-value">₹84.2L</div>
+              <div class="kpi-change positive">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                +22.5% vs last month
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <!-- Funnel Chart -->
+            <div class="chart-card funnel-card">
+              <div class="chart-header">
+                <div>
+                  <h3 class="chart-title">Lead Funnel</h3>
+                  <p class="chart-subtitle">Conversion pipeline overview</p>
+                </div>
+                <select class="chart-period-select">
+                  <option>This Month</option>
+                  <option>Last 3 Months</option>
+                  <option>This Year</option>
+                </select>
+              </div>
+              <div class="funnel-container" id="funnel-chart">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Source Chart -->
+            <div class="chart-card source-card">
+              <div class="chart-header">
+                <div>
+                  <h3 class="chart-title">Leads by Source</h3>
+                  <p class="chart-subtitle">Traffic acquisition breakdown</p>
+                </div>
+              </div>
+              <div class="donut-chart-container">
+                <canvas id="donut-canvas" width="180" height="180"></canvas>
+                <div class="donut-legend" id="donut-legend"></div>
+              </div>
+            </div>
+
+            <!-- Trend Chart -->
+            <div class="chart-card trend-card">
+              <div class="chart-header">
+                <div>
+                  <h3 class="chart-title">Lead Trend</h3>
+                  <p class="chart-subtitle">New leads over time</p>
+                </div>
+                <div class="chart-tabs">
+                  <button class="chart-tab active" data-period="7d">7D</button>
+                  <button class="chart-tab" data-period="30d">30D</button>
+                  <button class="chart-tab" data-period="90d">90D</button>
+                </div>
+              </div>
+              <div class="line-chart-container">
+                <canvas id="trend-canvas" width="400" height="160"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Team Performance + Recent Activity -->
+          <div class="bottom-row">
+            <!-- Team Performance Table -->
+            <div class="chart-card team-card">
+              <div class="chart-header">
+                <div>
+                  <h3 class="chart-title">Team Performance</h3>
+                  <p class="chart-subtitle">Sales rep metrics this month</p>
+                </div>
+                <button class="btn btn-ghost btn-sm">View All</button>
+              </div>
+              <table class="team-table">
+                <thead>
+                  <tr>
+                    <th>Rep</th>
+                    <th>Assigned</th>
+                    <th>Contacted</th>
+                    <th>Converted</th>
+                    <th>Rate</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="team-table-body">
+                  <!-- rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Recent Activity Feed -->
+            <div class="chart-card activity-card">
+              <div class="chart-header">
+                <div>
+                  <h3 class="chart-title">Live Activity</h3>
+                  <p class="chart-subtitle">Real-time team updates</p>
+                </div>
+                <span class="live-badge">
+                  <span class="live-dot"></span>
+                  LIVE
+                </span>
+              </div>
+              <div class="activity-feed" id="activity-feed">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen: Lead Listing -->
+      <section class="screen" id="screen-leads">
+        <div class="screen-content">
+          <!-- Filters Bar -->
+          <div class="filter-bar">
+            <div class="filter-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Search by name, phone, email..." id="lead-search-input" />
+            </div>
+            <div class="filter-chips">
+              <select class="filter-select" id="filter-status">
+                <option value="">All Status</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Qualified">Qualified</option>
+                <option value="Not Interested">Not Interested</option>
+                <option value="Converted">Converted</option>
+              </select>
+              <select class="filter-select" id="filter-source">
+                <option value="">All Sources</option>
+                <option value="Website">Website</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Referral">Referral</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Walk-in">Walk-in</option>
+              </select>
+              <select class="filter-select" id="filter-rep">
+                <option value="">All Reps</option>
+                <option value="Arjun Sharma">Arjun Sharma</option>
+                <option value="Priya Nair">Priya Nair</option>
+                <option value="Rahul Mehta">Rahul Mehta</option>
+                <option value="Sneha Patel">Sneha Patel</option>
+                <option value="Karan Singh">Karan Singh</option>
+              </select>
+              <input type="date" class="filter-select" id="filter-date" />
+              <button class="btn btn-ghost btn-sm" id="clear-filters-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Clear
+              </button>
+            </div>
+            <div class="filter-actions">
+              <button class="btn btn-ghost btn-sm" id="sort-btn" title="Sort">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 8 12 5 19 8"/><polyline points="5 16 12 19 19 16"/></svg>
+                Sort
+              </button>
+              <button class="btn btn-ghost btn-sm" id="export-btn" title="Export">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+              </button>
+            </div>
+          </div>
+
+          <!-- Bulk Actions Bar (hidden by default) -->
+          <div class="bulk-actions" id="bulk-actions">
+            <span class="bulk-count" id="bulk-count">0 selected</span>
+            <button class="btn btn-sm btn-ghost" id="bulk-assign-btn">Assign to Rep</button>
+            <button class="btn btn-sm btn-ghost" id="bulk-status-btn">Change Status</button>
+            <button class="btn btn-sm btn-ghost text-red" id="bulk-delete-btn">Delete</button>
+            <button class="btn btn-sm btn-ghost" id="bulk-cancel-btn">Cancel</button>
+          </div>
+
+          <!-- Lead Stats Strip -->
+          <div class="status-strip">
+            <button class="strip-item active" data-filter-strip="">
+              <span class="strip-label">All Leads</span>
+              <span class="strip-num" id="strip-all">248</span>
+            </button>
+            <button class="strip-item" data-filter-strip="New">
+              <span class="strip-dot" style="background:#6366f1"></span>
+              <span class="strip-label">New</span>
+              <span class="strip-num" id="strip-new">72</span>
+            </button>
+            <button class="strip-item" data-filter-strip="Contacted">
+              <span class="strip-dot" style="background:#f59e0b"></span>
+              <span class="strip-label">Contacted</span>
+              <span class="strip-num" id="strip-contacted">89</span>
+            </button>
+            <button class="strip-item" data-filter-strip="Qualified">
+              <span class="strip-dot" style="background:#3b82f6"></span>
+              <span class="strip-label">Qualified</span>
+              <span class="strip-num" id="strip-qualified">51</span>
+            </button>
+            <button class="strip-item" data-filter-strip="Not Interested">
+              <span class="strip-dot" style="background:#ef4444"></span>
+              <span class="strip-label">Not Interested</span>
+              <span class="strip-num" id="strip-notint">22</span>
+            </button>
+            <button class="strip-item" data-filter-strip="Converted">
+              <span class="strip-dot" style="background:#10b981"></span>
+              <span class="strip-label">Converted</span>
+              <span class="strip-num" id="strip-converted">14</span>
+            </button>
+          </div>
+
+          <!-- Leads Table -->
+          <div class="table-wrapper">
+            <table class="data-table" id="leads-table">
+              <thead>
+                <tr>
+                  <th class="col-check"><input type="checkbox" id="select-all-leads" /></th>
+                  <th class="sortable" data-col="name">Lead <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="8 6 12 2 16 6"/><polyline points="16 18 12 22 8 18"/></svg></th>
+                  <th>Contact</th>
+                  <th class="sortable" data-col="status">Status</th>
+                  <th class="sortable" data-col="source">Source</th>
+                  <th>Assigned To</th>
+                  <th class="sortable" data-col="date">Date Added</th>
+                  <th>Priority</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody">
+                <!-- rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <span class="pagination-info" id="pagination-info">Showing 1–20 of 248 leads</span>
+            <div class="pagination-controls">
+              <button class="page-btn" id="prev-page" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <span class="page-numbers" id="page-numbers"></span>
+              <button class="page-btn" id="next-page">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen: Lead Details -->
+      <section class="screen" id="screen-details">
+        <div class="screen-content details-layout">
+          <!-- Back Button -->
+          <button class="btn btn-ghost btn-sm back-btn" id="back-to-leads">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to Leads
+          </button>
+
+          <div class="details-grid">
+            <!-- Left Panel -->
+            <div class="details-left">
+              <div class="contact-card">
+                <div class="contact-avatar" id="detail-avatar">RS</div>
+                <div class="contact-info">
+                  <h2 class="contact-name" id="detail-name">Ravi Shankar</h2>
+                  <div class="contact-meta">
+                    <span class="status-badge" id="detail-status-badge">Qualified</span>
+                    <span class="priority-badge" id="detail-priority">High Priority</span>
+                  </div>
+                  <div class="ai-suggestion">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    AI Suggest: Call before 11 AM on weekdays
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-section">
+                <h4 class="section-heading">Contact Information</h4>
+                <div class="info-grid">
+                  <div class="info-item">
+                    <span class="info-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42A2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                    <div>
+                      <span class="info-label">Phone</span>
+                      <span class="info-value" id="detail-phone">+91 98234 56789</span>
+                    </div>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                    <div>
+                      <span class="info-label">Email</span>
+                      <span class="info-value" id="detail-email">ravi.shankar@gmail.com</span>
+                    </div>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                    <div>
+                      <span class="info-label">Location</span>
+                      <span class="info-value" id="detail-location">Bangalore, Karnataka</span>
+                    </div>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+                    <div>
+                      <span class="info-label">Source</span>
+                      <span class="info-value" id="detail-source">Instagram</span>
+                    </div>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+                    <div>
+                      <span class="info-label">Assigned To</span>
+                      <span class="info-value" id="detail-rep">Arjun Sharma</span>
+                    </div>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                    <div>
+                      <span class="info-label">Date Added</span>
+                      <span class="info-value" id="detail-date">28 May 2025</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Status Updater -->
+              <div class="detail-section">
+                <h4 class="section-heading">Update Status</h4>
+                <div class="status-flow">
+                  <button class="status-flow-btn" data-status="New">New</button>
+                  <button class="status-flow-btn" data-status="Contacted">Contacted</button>
+                  <button class="status-flow-btn active" data-status="Qualified">Qualified</button>
+                  <button class="status-flow-btn" data-status="Not Interested">Not Interested</button>
+                  <button class="status-flow-btn" data-status="Converted">Converted</button>
+                </div>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="detail-section">
+                <h4 class="section-heading">Quick Actions</h4>
+                <div class="quick-actions">
+                  <button class="action-btn action-call" id="call-now-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42A2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call Now
+                  </button>
+                  <button class="action-btn action-schedule">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Schedule Follow-up
+                  </button>
+                  <button class="action-btn action-whatsapp">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    WhatsApp
+                  </button>
+                  <button class="action-btn action-email-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Email
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="details-right">
+              <!-- Activity Timeline -->
+              <div class="detail-section-card">
+                <div class="detail-card-header">
+                  <h4 class="section-heading" style="margin:0">Activity Timeline</h4>
+                  <button class="btn btn-primary btn-sm" id="log-call-btn">+ Log Call</button>
+                </div>
+                <div class="timeline" id="activity-timeline">
+                  <!-- rendered by JS -->
+                </div>
+              </div>
+
+              <!-- Call Log -->
+              <div class="detail-section-card">
+                <div class="detail-card-header">
+                  <h4 class="section-heading" style="margin:0">Call Log</h4>
+                  <span class="call-count-badge" id="call-count-badge">3 calls</span>
+                </div>
+                <div class="call-log" id="call-log">
+                  <!-- rendered by JS -->
+                </div>
+              </div>
+
+              <!-- Notes -->
+              <div class="detail-section-card">
+                <div class="detail-card-header">
+                  <h4 class="section-heading" style="margin:0">Notes</h4>
+                  <button class="btn btn-ghost btn-sm" id="save-note-btn">Save</button>
+                </div>
+                <textarea class="notes-area" id="lead-notes" placeholder="Add notes about this lead...">Customer is interested in the premium package. Budget around ₹5-7 lakhs. Decision maker. Prefers morning calls. Follow up needed after their quarterly review meeting on 10 June.</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen: Lead Management -->
+      <section class="screen" id="screen-management">
+        <div class="screen-content">
+          <!-- Management Header Actions -->
+          <div class="mgmt-header">
+            <div class="mgmt-tabs">
+              <button class="mgmt-tab active" data-tab="assign">Assign Leads</button>
+              <button class="mgmt-tab" data-tab="priority">Priority</button>
+              <button class="mgmt-tab" data-tab="followups">Follow-ups</button>
+              <button class="mgmt-tab" data-tab="bulk-edit">Bulk Edit</button>
+            </div>
+            <div class="mgmt-actions">
+              <button class="btn btn-ghost btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Auto-Assign AI
+              </button>
+              <button class="btn btn-primary btn-sm">Apply Changes</button>
+            </div>
+          </div>
+
+          <div class="mgmt-layout">
+            <!-- Left: Unassigned Leads -->
+            <div class="mgmt-panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Unassigned Leads</h3>
+                <span class="panel-count" id="unassigned-count">24 leads</span>
+              </div>
+
+              <div class="panel-filter">
+                <input type="text" class="filter-search-input" placeholder="Search unassigned..." id="unassigned-search" />
+              </div>
+
+              <div class="unassigned-list" id="unassigned-list">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Middle: Drag Arrow -->
+            <div class="mgmt-arrow">
+              <div class="arrow-container">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <span>Assign</span>
+              </div>
+            </div>
+
+            <!-- Right: Reps with leads -->
+            <div class="mgmt-panel mgmt-panel-wide">
+              <div class="panel-header">
+                <h3 class="panel-title">Sales Representatives</h3>
+                <button class="btn btn-ghost btn-sm" id="load-balance-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  Smart Balance
+                </button>
+              </div>
+
+              <div class="reps-grid" id="reps-grid">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Follow-up Scheduler -->
+          <div class="followup-section">
+            <div class="panel-header">
+              <h3 class="panel-title">Upcoming Follow-ups</h3>
+              <button class="btn btn-primary btn-sm" id="add-followup-btn">+ Schedule</button>
+            </div>
+            <div class="followup-list" id="followup-list">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Add Lead -->
+  <div class="modal-overlay" id="add-lead-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Lead</h3>
+        <button class="modal-close" id="close-add-lead">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-input" placeholder="e.g. Anita Sharma" id="new-lead-name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone *</label>
+            <input type="tel" class="form-input" placeholder="+91 XXXXX XXXXX" id="new-lead-phone" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="email@example.com" id="new-lead-email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Source</label>
+            <select class="form-input" id="new-lead-source">
+              <option>Website</option>
+              <option>WhatsApp</option>
+              <option>Instagram</option>
+              <option>Referral</option>
+              <option>Facebook</option>
+              <option>Walk-in</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Assign To</label>
+            <select class="form-input" id="new-lead-rep">
+              <option>Auto-Assign (AI)</option>
+              <option>Arjun Sharma</option>
+              <option>Priya Nair</option>
+              <option>Rahul Mehta</option>
+              <option>Sneha Patel</option>
+              <option>Karan Singh</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select class="form-input" id="new-lead-priority">
+              <option>Normal</option>
+              <option>High</option>
+              <option>Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-input form-textarea" placeholder="Initial notes about this lead..."></textarea>
+        </div>
+        <div class="duplicate-alert" id="duplicate-alert" style="display:none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <strong>Duplicate Detected!</strong> A lead with this phone number already exists.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancel-add-lead">Cancel</button>
+        <button class="btn btn-primary" id="submit-add-lead">Add Lead</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
